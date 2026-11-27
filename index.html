@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d0a1a">
+<title>Espaço Pet Boutique</title>
+<style>
+html,body{margin:0;min-height:100%;background:#0d0a1a;color:#f5f3ff;font:16px system-ui,sans-serif}
+#boot{min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px;box-sizing:border-box}
+#boot .inner{max-width:460px;width:100%}#boot .paw{font-size:54px;animation:pulse 1.5s infinite}
+#boot h1{font-size:clamp(22px,5vw,34px);margin:18px 0 8px}#boot p{color:#b4aed0}
+#track{height:6px;background:#29203e;border-radius:9px;overflow:hidden;margin-top:22px}
+#progress{height:100%;width:0;background:linear-gradient(90deg,#7c3aed,#2dd4bf,#fb923c);transition:width .2s}
+@keyframes pulse{50%{transform:scale(1.08)}}
+</style>
+</head>
+<body>
+<div id="boot"><div class="inner"><div class="paw">🐾</div><h1>ESPAÇO PET BOUTIQUE</h1><p>Preparando nosso espaço com muito carinho…</p><div id="track"><div id="progress"></div></div><p id="status">Carregando imagens e catálogo</p></div></div>
+<script>
+(async()=>{
+ const total=80,parts=Array.from({length:total},(_,i)=>`site_parts/part-${String(i).padStart(3,"0")}.txt`);
+ const status=document.getElementById("status"),progress=document.getElementById("progress");
+ try{
+  let done=0;
+  const chunks=await Promise.all(parts.map(async path=>{
+   const response=await fetch(path);
+   if(!response.ok)throw new Error("Falha ao carregar "+path+" ("+response.status+")");
+   const content=await response.text();
+   done++;progress.style.width=(done/total*100)+"%";status.textContent="Carregando catálogo e fotos: "+done+"/"+total;
+   return content;
+  }));
+  const html=chunks.join("");
+  if(!html.includes("<title>Espaço Pet Boutique</title>")||!html.includes("DEFAULT_PRODUCTS"))throw new Error("O conteúdo do site não passou na conferência.");
+  document.open();document.write(html);document.close();
+ }catch(error){
+  document.getElementById("boot").innerHTML="<div class='inner'><div class='paw'>🐾</div><h1>Estamos preparando o Espaço Pet</h1><p>Não foi possível carregar uma parte do site. Atualize a página em instantes.</p><p style='font-size:12px;color:#b4aed0'>"+String(error.message||error)+"</p></div>";
+ }
+})();
+</script>
+</body>
+</html>
