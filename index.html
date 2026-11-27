@@ -54,19 +54,21 @@ function applyVisualUpdates(){
  const style=document.createElement("style");
  style.textContent=`
   /* Fotos da loja: enquadramento inteiro, centralizado e sem cortes */
-  #produtos .catalog-photo,#produtos .catalog-item img{
-   display:block;width:100%!important;height:220px!important;max-height:220px!important;
+  #prod .ph{background:#fff!important}
+  #prod .ph img,#produtos .catalog-photo,#produtos .catalog-item img{
+   display:block;width:100%!important;height:100%!important;max-height:none!important;
    object-fit:contain!important;object-position:center center!important;
    padding:10px;background:#fff;box-sizing:border-box;border-radius:14px;
   }
-  .hero-dog,.intro-dog,#sobre img{object-fit:contain!important;object-position:center center!important}
+  .baby img,#sobre img{object-fit:contain!important;object-position:center center!important}
+  #svc .card .ph[data-img]{display:none!important}
   /* Fotos ilustrativas dos serviços */
   #servicos .service-photo{
    display:block;width:100%;aspect-ratio:16/9;min-height:145px;margin:0 0 17px;
    border-radius:15px;background-repeat:no-repeat;background-size:200% 200%;
    box-shadow:0 8px 22px rgba(25,12,45,.14);background-color:#eee7f5;
   }
-  #produtos .catalog-item{overflow:hidden}
+  #prod .card{overflow:hidden}
   #backToTop{
    position:fixed;right:18px;bottom:94px;z-index:99999;width:50px;height:50px;
    display:grid;place-items:center;border:0;border-radius:50%;cursor:pointer;
@@ -76,10 +78,10 @@ function applyVisualUpdates(){
    transition:opacity .2s,transform .2s,visibility .2s;
   }
   #backToTop.visible{opacity:1;visibility:visible;transform:translateY(0)}
-  @media(max-width:600px){#produtos .catalog-photo,#produtos .catalog-item img{height:190px!important;max-height:190px!important}#backToTop{right:14px;bottom:88px}}
+  @media(max-width:600px){#backToTop{right:14px;bottom:88px}}
  `;
  document.head.appendChild(style);
- const serviceCards=[...document.querySelectorAll("#servicos .card")];
+ const serviceCards=[...document.querySelectorAll("#svc .card")];
  const addPhoto=(needle,position,label)=>{
   const card=serviceCards.find(el=>(el.querySelector("h3")?.textContent||"").trim().toLowerCase().includes(needle));
   if(!card||card.querySelector(".service-photo"))return;
@@ -91,10 +93,11 @@ function applyVisualUpdates(){
   image.style.backgroundPosition=position;
   card.insertBefore(image,card.firstChild);
  };
- addPhoto("banho & cuidados","0% 0%","Baby recebendo banho com espuma no pet shop");
- addPhoto("tosa higiênica","0% 100%","Cuidados de tosa higiênica nas patinhas");
- addPhoto("tosas","100% 0%","Baby recebendo tosa e acabamento");
- addPhoto("banhos especiais","100% 100%","Baby recebendo escovação e cuidado especial");
+ addPhoto("banho","0% 0%","Baby recebendo banho com espuma no pet shop");
+ addPhoto("tosa","100% 0%","Baby recebendo tosa e acabamento");
+ addPhoto("banho e tosa","100% 100%","Baby recebendo banho e tosa no pet shop");
+ addPhoto("banho especial","100% 100%","Baby recebendo banho especial e escovação");
+ addPhoto("tosa higiênica","0% 100%","Tosa higiênica nas patinhas de um baby");
  const back=document.createElement("button");
  back.id="backToTop";back.type="button";back.textContent="↑";
  back.setAttribute("aria-label","Voltar ao topo");back.title="Voltar ao topo";
